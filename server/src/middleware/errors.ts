@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../generated/prisma/client.js';
 import type { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { HttpError } from '../utils/http-error.js';
@@ -25,13 +25,11 @@ export const handleError: ErrorRequestHandler = (error, _req, res, next) => {
     ['P1001', 'P1002', 'P1017', 'P2024'].includes(error.code)
   ) {
     console.error('Database unavailable', error.code);
-    res
-      .status(503)
-      .json({
-        error: {
-          message: 'Database temporarily unavailable. Please try again.',
-        },
-      });
+    res.status(503).json({
+      error: {
+        message: 'Database temporarily unavailable. Please try again.',
+      },
+    });
   } else {
     console.error('Unexpected API error', error.name, error.code);
     res

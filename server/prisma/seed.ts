@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { ReadingSlot } from '@prisma/client';
+import { ReadingSlot } from '../src/generated/prisma/client.js';
 import { db } from '../src/db.js';
 import {
   dateKey,

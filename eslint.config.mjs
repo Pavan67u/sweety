@@ -1,5 +1,5 @@
 import tseslint from 'typescript-eslint';
 export default [
-  { ignores: ['**/dist/**', '**/coverage/**'] },
+  { ignores: ['**/dist/**', '**/coverage/**', 'server/src/generated/**'] },
   ...tseslint.configs.recommended,
 ];

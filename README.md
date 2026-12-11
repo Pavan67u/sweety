@@ -15,6 +15,7 @@ React, Vite, TypeScript, Tailwind CSS, React Router, Axios, and Lucide React pow
 client/src/        React pages, components, session context, and API client
 server/src/        Express routes, controllers, services, and middleware
 server/prisma/     PostgreSQL schema, migration, and demo seed
+server/prisma.config.ts  Prisma CLI configuration
 server/tests/      Integration tests using a dedicated PostgreSQL database
 screenshots/       Desktop and mobile views captured from the running app
 ```

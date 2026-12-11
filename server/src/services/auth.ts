@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '../generated/prisma/client.js';
 import { config } from '../config.js';
 import { db } from '../db.js';
 import { HttpError } from '../utils/http-error.js';

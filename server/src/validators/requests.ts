@@ -1,4 +1,4 @@
-import { ReadingSlot } from '@prisma/client';
+import { ReadingSlot } from '../generated/prisma/client.js';
 import { z } from 'zod';
 import { today } from '../utils/dates.js';
 

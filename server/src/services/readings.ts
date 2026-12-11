@@ -1,4 +1,4 @@
-import { Prisma, type GlucoseReading } from '@prisma/client';
+import { Prisma, type GlucoseReading } from '../generated/prisma/client.js';
 import { db } from '../db.js';
 import { dateKey, fromDateKey } from '../utils/dates.js';
 import { HttpError } from '../utils/http-error.js';

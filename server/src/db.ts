@@ -1,4 +1,11 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from './generated/prisma/client.js';
 import { config } from './config.js';
 
-export const db = new PrismaClient({ datasourceUrl: config.DATABASE_URL });
+const schema =
+  new URL(config.DATABASE_URL).searchParams.get('schema') ?? 'public';
+const adapter = new PrismaPg(
+  { connectionString: config.DATABASE_URL },
+  { schema },
+);
+export const db = new PrismaClient({ adapter });
