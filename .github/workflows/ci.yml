@@ -14,21 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TEST_DATABASE_URL: postgresql://sweety:sweety_ci@127.0.0.1:5432/sweety_test?schema=public
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_DB: sweety_test
-          POSTGRES_USER: sweety
-          POSTGRES_PASSWORD: sweety_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -h 127.0.0.1 -U sweety -d sweety_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
+      TEST_DATABASE_URL: postgresql://sweety:sweety_local@127.0.0.1:5432/sweety_test?schema=public
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -37,6 +23,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Start PostgreSQL with Docker Compose
+        run: docker compose up -d --wait --wait-timeout 60
+      - name: Verify the development database
+        run: docker compose exec -T -e PGPASSWORD postgres psql -h 127.0.0.1 -U sweety -d sweety -c 'SELECT current_database()'
+        env:
+          PGPASSWORD: sweety_local
       - run: npm ci
       - run: npm run db:generate
       - name: Migrate the test database
@@ -44,3 +36,6 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - name: Remove the disposable database
+        if: always()
+        run: docker compose down --volumes
