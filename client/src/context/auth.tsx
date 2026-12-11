@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import type { Session } from '../model';
 import { expiredEvent, sessionKey } from '../services/api';
 
@@ -12,7 +18,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(() => {
     try {
       const stored = JSON.parse(sessionStorage.getItem(sessionKey) ?? 'null');
-      if (typeof stored?.token === 'string' && typeof stored.user?.name === 'string') return stored;
+      if (
+        typeof stored?.token === 'string' &&
+        typeof stored.user?.name === 'string'
+      )
+        return stored;
     } catch {
       // Ignore invalid cached sessions.
     }
@@ -35,7 +45,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(expiredEvent, signOut);
   }, []);
 
-  return <AuthContext.Provider value={{ session, signIn, signOut }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ session, signIn, signOut }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 // This hook and its provider share the same private context.

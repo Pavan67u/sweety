@@ -8,8 +8,14 @@ export const authenticate: RequestHandler = (req, res, next) => {
   const match = /^Bearer (\S+)$/i.exec(req.header('authorization') ?? '');
   if (match) {
     try {
-      const payload = jwt.verify(match[1], config.JWT_SECRET, { algorithms: ['HS256'], issuer: 'sweety' });
-      if (typeof payload !== 'string' && readingId.safeParse(payload.sub).success) {
+      const payload = jwt.verify(match[1], config.JWT_SECRET, {
+        algorithms: ['HS256'],
+        issuer: 'sweety',
+      });
+      if (
+        typeof payload !== 'string' &&
+        readingId.safeParse(payload.sub).success
+      ) {
         res.locals.userId = payload.sub;
         next();
         return;

@@ -5,10 +5,24 @@ import { Dashboard } from './pages/Dashboard';
 
 export function App() {
   const { session } = useAuth();
-  return <Routes>
-    <Route path="/login" element={<AuthPage key="login" />} />
-    <Route path="/signup" element={<AuthPage key="signup" signup />} />
-    <Route path="/dashboard" element={session ? <Dashboard user={session.user} /> : <Navigate to="/login" replace />} />
-    <Route path="*" element={<Navigate to={session ? '/dashboard' : '/login'} replace />} />
-  </Routes>;
+  return (
+    <Routes>
+      <Route path="/login" element={<AuthPage key="login" />} />
+      <Route path="/signup" element={<AuthPage key="signup" signup />} />
+      <Route
+        path="/dashboard"
+        element={
+          session ? (
+            <Dashboard user={session.user} />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+      <Route
+        path="*"
+        element={<Navigate to={session ? '/dashboard' : '/login'} replace />}
+      />
+    </Routes>
+  );
 }

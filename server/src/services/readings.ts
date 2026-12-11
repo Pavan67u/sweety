@@ -11,7 +11,14 @@ const labels = {
   AFTER_DINNER: 'After dinner',
 };
 
-export function serializeReading({ id, date, slot, value, createdAt, updatedAt }: GlucoseReading) {
+export function serializeReading({
+  id,
+  date,
+  slot,
+  value,
+  createdAt,
+  updatedAt,
+}: GlucoseReading) {
   return { id, date: dateKey(date), slot, value, createdAt, updatedAt };
 }
 
@@ -24,14 +31,23 @@ async function save(userId: string, input: ReadingInput, id?: string) {
     return serializeReading(reading);
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      if (error.code === 'P2025') throw new HttpError(404, 'Reading not found.');
+      if (error.code === 'P2025')
+        throw new HttpError(404, 'Reading not found.');
       if (error.code === 'P2002') {
         const count = await db.glucoseReading.count({
-          where: { userId, date: data.date, ...(id ? { id: { not: id } } : {}) },
+          where: {
+            userId,
+            date: data.date,
+            ...(id ? { id: { not: id } } : {}),
+          },
         });
-        const message = count >= 4
-          ? 'You can add only 4 readings per day.'
-          : 'You already have an ' + labels[input.slot] + ' reading for this date.';
+        const message =
+          count >= 4
+            ? 'You can add only 4 readings per day.'
+            : 'You already have ' +
+              (input.slot === 'MORNING_FASTING' ? 'a ' : 'an ') +
+              labels[input.slot] +
+              ' reading for this date.';
         throw new HttpError(409, message, 'slot');
       }
     }
@@ -39,12 +55,18 @@ async function save(userId: string, input: ReadingInput, id?: string) {
   }
 }
 
-export const createReading = (userId: string, input: ReadingInput) => save(userId, input);
-export const updateReading = (userId: string, id: string, input: ReadingInput) => save(userId, input, id);
+export const createReading = (userId: string, input: ReadingInput) =>
+  save(userId, input);
+export const updateReading = (
+  userId: string,
+  id: string,
+  input: ReadingInput,
+) => save(userId, input, id);
 
 export async function listReadings(userId: string) {
   const rows = await db.glucoseReading.findMany({
-    where: { userId }, orderBy: [{ date: 'desc' }, { slot: 'asc' }],
+    where: { userId },
+    orderBy: [{ date: 'desc' }, { slot: 'asc' }],
   });
   return rows.map(serializeReading);
 }
