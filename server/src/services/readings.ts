@@ -2,7 +2,7 @@ import { Prisma, type GlucoseReading } from '@prisma/client';
 import { db } from '../db.js';
 import { dateKey, fromDateKey } from '../utils/dates.js';
 import { HttpError } from '../utils/http-error.js';
-import type { ReadingInput } from '../validators/requests.js';
+import type { Pagination, ReadingInput } from '../validators/requests.js';
 
 const labels = {
   MORNING_FASTING: 'Morning (fasting)',
@@ -63,12 +63,21 @@ export const updateReading = (
   input: ReadingInput,
 ) => save(userId, input, id);
 
-export async function listReadings(userId: string) {
+export async function listReadings(userId: string, pagination?: Pagination) {
   const rows = await db.glucoseReading.findMany({
     where: { userId },
-    orderBy: [{ date: 'desc' }, { slot: 'asc' }],
+    orderBy: [{ date: 'desc' }, { slot: 'desc' }],
+    ...(pagination && {
+      skip: (pagination.page - 1) * pagination.limit,
+      take: pagination.limit + 1,
+    }),
   });
-  return rows.map(serializeReading);
+
+  if (!pagination) return { data: rows.map(serializeReading) };
+  return {
+    data: rows.slice(0, pagination.limit).map(serializeReading),
+    pagination: { ...pagination, hasNext: rows.length > pagination.limit },
+  };
 }
 
 export async function getReading(userId: string, id: string) {

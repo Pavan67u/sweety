@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  CalendarDays,
   Coffee,
   Droplet,
   LogOut,
@@ -164,15 +163,11 @@ export function Dashboard({ user }: { user: User }) {
     void Promise.all([
       selected,
       date === today ? selected : api.daily(today, signal),
-      api.readings(signal),
+      api.latestReadings(signal),
     ])
       .then(([daily, current, all]) => {
         if (!signal.aborted) {
-          const latestDate = all[0]?.date;
-          const latest = all
-            .filter((reading) => reading.date === latestDate)
-            .at(-1);
-          setJournal({ daily, todayCount: current.count, latest });
+          setJournal({ daily, todayCount: current.count, latest: all[0] });
           setError('');
         }
       })
@@ -305,7 +300,6 @@ export function Dashboard({ user }: { user: User }) {
               </p>
             </div>
             <label className="date-control">
-              <CalendarDays aria-hidden />
               <span className="sr-only">Selected date</span>
               <input
                 type="date"
@@ -413,10 +407,7 @@ export function Dashboard({ user }: { user: User }) {
           aria-labelledby="reports-title"
         >
           <div className="section-top">
-            <div>
-              <h2 id="reports-title">Reports</h2>
-              <p className="muted">Review readings for the selected period</p>
-            </div>
+            <h2 id="reports-title">Reports</h2>
           </div>
           <div className="periods" role="tablist" aria-label="Report period">
             {periods.map(({ key, label }, index) => (

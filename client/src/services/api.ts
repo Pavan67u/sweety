@@ -62,8 +62,8 @@ export const api = {
     data<DailyReport>({ url: '/reports/daily', params: { date }, signal }),
   report: (period: Period, date: string, signal: AbortSignal) =>
     data<Report>({ url: '/reports/' + period, params: { date }, signal }),
-  readings: (signal: AbortSignal) =>
-    data<Reading[]>({ url: '/readings', signal }),
+  latestReadings: (signal: AbortSignal) =>
+    data<Reading[]>({ url: '/readings', params: { limit: 1 }, signal }),
   save: (reading: ReadingInput, id?: string) =>
     data<Reading>({
       url: id ? '/readings/' + id : '/readings',

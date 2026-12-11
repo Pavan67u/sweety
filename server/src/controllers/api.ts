@@ -7,6 +7,7 @@ import { report, type Period } from '../services/reports.js';
 import {
   dateQuery,
   loginBody,
+  paginationQuery,
   readingBody,
   readingId,
   signupBody,
@@ -26,19 +27,21 @@ export const login: RequestHandler = async (req, res) => {
   res.json({ data: await auth.login(email, password) });
 };
 
-export const listReadings: RequestHandler = async (_req, res) => {
-  res.json({ data: await readings.listReadings(res.locals.userId) });
+export const listReadings: RequestHandler = async (req, res) => {
+  const pagination =
+    req.query.page !== undefined || req.query.limit !== undefined
+      ? paginationQuery.parse(req.query)
+      : undefined;
+  res.json(await readings.listReadings(res.locals.userId, pagination));
 };
 
 export const createReading: RequestHandler = async (req, res) => {
-  res
-    .status(201)
-    .json({
-      data: await readings.createReading(
-        res.locals.userId,
-        readingBody.parse(req.body ?? {}),
-      ),
-    });
+  res.status(201).json({
+    data: await readings.createReading(
+      res.locals.userId,
+      readingBody.parse(req.body ?? {}),
+    ),
+  });
 };
 
 export const getReading: RequestHandler = async (req, res) => {

@@ -217,6 +217,30 @@ describe('readings', () => {
     expect((await load()).status).toBe(404);
   });
 
+  it('paginates readings in reverse chronological order', async () => {
+    for (const slot of ['MORNING_FASTING', 'AFTER_DINNER']) {
+      expect(
+        (await create({ ...defaultReading, date: '2024-04-08', slot })).status,
+      ).toBe(201);
+    }
+    const list = (page: number, limit = 1) =>
+      request(app)
+        .get('/api/readings')
+        .set(authorized())
+        .query({ page, limit });
+    const first = await list(1);
+    const second = await list(2);
+    expect(first.body.data).toMatchObject([
+      { date: '2024-04-08', slot: 'AFTER_DINNER' },
+    ]);
+    expect(first.body.pagination).toEqual({ page: 1, limit: 1, hasNext: true });
+    expect(second.body.data).toMatchObject([
+      { date: '2024-04-08', slot: 'MORNING_FASTING' },
+    ]);
+    expect((await list(100)).body.pagination.hasNext).toBe(false);
+    expect((await list(0)).status).toBe(400);
+  });
+
   it('scopes list, reads, updates and deletes to the authenticated account', async () => {
     const created = await create({ ...defaultReading, date: '2024-04-06' });
     const path = '/api/readings/' + created.body.data.id;

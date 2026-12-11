@@ -97,6 +97,9 @@ small {
   margin-bottom: 4px;
   align-items: end;
 }
+.heading-row .muted {
+  overflow-wrap: anywhere;
+}
 .heading-row h1 {
   margin-top: 4px;
 }
@@ -262,8 +265,6 @@ a {
 .date-control {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-left: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--muted);
@@ -273,7 +274,7 @@ a {
   border: 0;
   background: transparent;
   color: var(--ink);
-  padding: 0 12px 0 0;
+  padding: 0 12px;
   font-size: 0.875rem;
 }
 .section-message {
@@ -468,6 +469,9 @@ a {
 }
 .form-stack input[aria-invalid='true'] {
   border-color: #af5354;
+}
+.form-stack input::placeholder {
+  color: var(--muted);
 }
 .password-wrap {
   display: flex;
