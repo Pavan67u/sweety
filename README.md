@@ -119,11 +119,21 @@ Dates use `YYYY-MM-DD` and values are JSON integers from 40 through 600 mg/dl. S
 
 ## Screenshots
 
-| Desktop journal                                       | Mobile journal                                    |
-| ----------------------------------------------------- | ------------------------------------------------- |
-| ![Desktop glucose journal](screenshots/dashboard.png) | ![Mobile glucose journal](screenshots/mobile.png) |
+### Desktop journal
 
-[Sign-in](screenshots/login.png) · [Previous-month report](screenshots/previous-month.png)
+![Desktop dashboard showing daily readings and glucose statistics](screenshots/dashboard.png)
+
+### Previous-month report
+
+![Previous-month report showing the date range, highest, lowest, average, and count](screenshots/previous-month.png)
+
+### Sign-in
+
+![Sweety sign-in page](screenshots/login.png)
+
+### Mobile journal
+
+<img src="screenshots/mobile.png" alt="Daily glucose journal on a phone" width="320">
 
 ## Notes
 
